@@ -132,4 +132,4 @@ NEXT_PUBLIC_MAPBOX_TOKEN=""
 | `GET /api/meta/neighborhoods` | The neighborhood list |
 | `POST /api/admin/venues` | Adds a venue |
 
-Built by [Mahfuj Mustafa](https://mahfujmustafa.dev).
+It's [MIT licensed](LICENSE). Built by [Mahfuj Mustafa](https://mahfujmustafa.dev).
