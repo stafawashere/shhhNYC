@@ -10,7 +10,7 @@ Each venue gets a noise estimate built from four parts. That estimate gets flipp
 
 The first part is the venue itself. Music policy, seating type and square footage count, and so do how close the nearest subway entrance is, the DOT pedestrian count near it, and how many places with a liquor license or loud music sit within 150 meters.
 
-The second part is the time. It uses how busy the place usually is at that hour and day, from BestTime's foot traffic forecasts, with Google's popular times as a fallback. Each hour gets averaged with the hours on either side so one odd slot doesn't throw it off. If a venue has no forecast at all, it falls back to a rough daily curve based on whether it serves food, alcohol or both.
+The second part is the time. It uses how busy the place usually is at that hour and day, from BestTime's foot traffic forecasts. Each hour gets averaged with the hours on either side so one odd slot doesn't throw it off. If a venue has no forecast at all, it falls back to a rough daily curve based on whether it serves food, alcohol or both.
 
 The third part is what's going on around it right now. That covers recent 311 noise complaints, active DOB construction filings within 150 meters, permitted street events, MTA service alerts on the lines that serve the area (weighted by how far the venue is from the subway), TomTom traffic incidents, a DEP noise level, and the weather. Rain and snow make indoor seating louder because people pile inside, and they make outdoor seating quieter. When several disruptions stack up, each extra one counts for less, so five things going wrong at once doesn't count as five times worse.
 
@@ -23,6 +23,13 @@ The DEP noise level also comes from 311. It looks at noise complaints near the v
 Review text is scored with sentence-transformers (`all-MiniLM-L6-v2`). Each Google review is compared to the average embedding of 34 "quiet" reference sentences and 34 "loud" ones, mixed with a keyword count, and weighted by length. The result goes into the venue's hourly profile next to the busyness data.
 
 Closed venues are detected from Google opening hours and marked Closed instead of scored. Every score also comes with a confidence value. It goes up with how much forecast data and how many fresh live signals back the score, and it goes down when the four parts disagree with each other or when the venue's busyness swings a lot from hour to hour.
+
+## Limits
+
+- The score is an estimate. I haven't checked it against sound readings taken inside the venues.
+- The four parts count equally because I don't have enough data to fit better weights. The one fit I tried had 21 venues.
+- 311 shows where people complained, which isn't the same as where it was loud.
+- There's no hosted version and no seed data, so you need your own API keys and venues to run it.
 
 ## What didn't work
 
@@ -124,3 +131,5 @@ NEXT_PUBLIC_MAPBOX_TOKEN=""
 | `GET /api/subway-stations` | Subway station locations |
 | `GET /api/meta/neighborhoods` | The neighborhood list |
 | `POST /api/admin/venues` | Adds a venue |
+
+Built by [Mahfuj Mustafa](https://mahfujmustafa.dev).
